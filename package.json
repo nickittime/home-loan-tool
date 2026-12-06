@@ -1,0 +1,25 @@
+{
+  "name": "home-loan-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "dev": "npm run build -w @hl/engine && node scripts/dev.mjs",
+    "test": "npm run build -w @hl/engine && npm test -w @hl/engine && npm test -w @hl/api",
+    "typecheck": "npm run build -w @hl/engine && npm run typecheck -w @hl/api && npm run typecheck -w @hl/web",
+    "build": "npm run build -w @hl/engine && npm run build -w @hl/api && npm run build -w @hl/web",
+    "seed:hosted": "node scripts/seed-hosted.mjs"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "mongodb-memory-server": true
+  }
+}
