@@ -135,7 +135,7 @@ describe('marketplace flow', () => {
 
     const mine = (await user.get('/api/me/applications')).body.applications[0];
     expect(mine.status).toBe('pre_approved');
-    expect(mine.preApproval.lenderName).toBe('Neem Bank (demo)');
+    expect(mine.preApproval.lenderName).toBe('Neem Bank');
 
     await user.post(`/api/me/applications/${id}/withdraw`).expect(200);
     expect((await lender.get('/api/partner/applications')).body.applications).toHaveLength(0);

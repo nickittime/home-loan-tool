@@ -7,8 +7,9 @@ import '@fontsource-variable/montserrat';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Home Loan Check', template: '%s · Home Loan Check' },
-  description: 'Check your home loan and see indicative offers. Estimates only.',
+  title: { default: 'SahiRate: check your home loan, find the right rate', template: '%s · SahiRate' },
+  description: 'Check your home loan and compare indicative offers on SahiRate. Estimates only.',
+  applicationName: 'SahiRate',
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#000000', colorScheme: 'dark' };

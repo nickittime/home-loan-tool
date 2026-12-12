@@ -9,7 +9,15 @@ export async function currentRules(): Promise<Rules> {
 
 export async function currentProducts(): Promise<LenderProduct[]> {
   const docs = await Product.find().sort({ pid: 1 }).lean();
-  return docs.map((d) => d.data as LenderProduct);
+  return docs.map((d) => {
+    const p = d.data as LenderProduct;
+    return { ...p, lenderName: plainName(p.lenderName) };
+  });
+}
+
+/** Lender names were seeded with a "(demo)" suffix; the product shows the plain name. */
+export function plainName(name: string): string {
+  return name.replace(/\s*\(demo\)\s*$/i, '');
 }
 
 export function rateVersionOf(products: LenderProduct[]): string {

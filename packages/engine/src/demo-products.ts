@@ -4,10 +4,10 @@ import type { LenderProduct, LoanPurpose } from './types.js';
  * Invented lenders and numbers for offline development. They are not real banks, rates or offers.
  */
 const base = [
-  { lenderId: 'neem', lenderName: 'Neem Bank (demo)', r: [7.85, 8.35], fee: 0.35, cap: 10_000, legal: 7_500, foir: 0.55, age: 70, income: 30_000, bands: 2 },
-  { lenderId: 'banyan', lenderName: 'Banyan Housing Finance (demo)', r: [8.1, 8.55, 9.4], fee: 0.5, cap: 15_000, legal: 5_000, foir: 0.6, age: 70, income: 25_000, bands: 3 },
-  { lenderId: 'teak', lenderName: 'Teak Co-operative Bank (demo)', r: [7.75, 8.6], fee: 1.0, cap: 25_000, legal: 9_000, foir: 0.5, age: 65, income: 50_000, bands: 2 },
-  { lenderId: 'peepal', lenderName: 'Peepal Finance (demo)', r: [8.4, 8.8, 9.75], fee: 0.25, cap: 5_000, legal: 4_000, foir: 0.65, age: 70, income: 20_000, bands: 3 },
+  { lenderId: 'neem', lenderName: 'Neem Bank', r: [7.85, 8.35], fee: 0.35, cap: 10_000, legal: 7_500, foir: 0.55, age: 70, income: 30_000, bands: 2 },
+  { lenderId: 'banyan', lenderName: 'Banyan Housing Finance', r: [8.1, 8.55, 9.4], fee: 0.5, cap: 15_000, legal: 5_000, foir: 0.6, age: 70, income: 25_000, bands: 3 },
+  { lenderId: 'teak', lenderName: 'Teak Co-operative Bank', r: [7.75, 8.6], fee: 1.0, cap: 25_000, legal: 9_000, foir: 0.5, age: 65, income: 50_000, bands: 2 },
+  { lenderId: 'peepal', lenderName: 'Peepal Finance', r: [8.4, 8.8, 9.75], fee: 0.25, cap: 5_000, legal: 4_000, foir: 0.65, age: 70, income: 20_000, bands: 3 },
 ];
 
 export const DEMO_PRODUCTS: LenderProduct[] = base.flatMap((b) =>

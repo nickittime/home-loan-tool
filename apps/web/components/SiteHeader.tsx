@@ -3,13 +3,11 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { homeFor, useAuth } from '@/lib/auth';
-import { useConfig } from '@/lib/config';
 import { useAction } from '@/lib/hooks';
-import { InfoIcon, LogoIcon } from './icons';
+import { LogoIcon } from './icons';
 
 export function SiteHeader() {
   const { user, loading, logout } = useAuth();
-  const { config } = useConfig();
   const { busy, error, run } = useAction();
   const router = useRouter();
   const path = usePathname();
@@ -19,7 +17,7 @@ export function SiteHeader() {
     <>
       <header className="site-header">
         <div className="header-bar">
-          <Link href="/" className="brand"><LogoIcon /><span>Home Loan Check</span></Link>
+          <Link href="/" className="brand"><LogoIcon /><span>SahiRate</span></Link>
           <nav aria-label="Main">
             <Link href="/check" aria-current={current('/check')}>Check</Link>
             <Link href="/offers" aria-current={current('/offers')}>Offers</Link>
@@ -36,12 +34,6 @@ export function SiteHeader() {
         </div>
         {error && <p className="header-error" role="alert">Sign out failed: {error}</p>}
       </header>
-      {config?.demoData && (
-        <p className="demo-banner" role="note">
-          <InfoIcon />
-          <span><strong>Demo:</strong> all lenders and rates shown here are invented sample data.</span>
-        </p>
-      )}
     </>
   );
 }

@@ -1,5 +1,5 @@
 export const applicationView = (a: any) => ({
-  id: String(a._id), productId: a.productId, lenderId: a.lenderId, lenderName: a.lenderName, purpose: a.purpose,
+  id: String(a._id), productId: a.productId, lenderId: a.lenderId, lenderName: String(a.lenderName ?? '').replace(/\s*\(demo\)\s*$/i, ''), purpose: a.purpose,
   status: a.status, amount: a.amount, tenureMonths: a.tenureMonths, estimate: a.estimate,
   createdAt: a.createdAt, updatedAt: a.updatedAt, consentVersion: a.consentVersion,
   ...(a.preApproval && a.status === 'pre_approved' ? { preApproval: a.preApproval } : {}),

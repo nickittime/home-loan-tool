@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRef, useState, type FormEvent } from 'react';
 import { api, ApiError, errorMessage, fieldErrors } from '@/lib/api';
 import { useAuth } from '@/lib/auth';
+import { useConfig } from '@/lib/config';
 import { focusFirstError, useAction } from '@/lib/hooks';
 import { isIndianMobile } from '@/lib/validate';
 import { Alert, Button, Loading } from '../ui';
@@ -23,6 +24,7 @@ export function ApplyForm({ offer, request, consentTemplate, onCancel }: {
   onCancel: () => void;
 }) {
   const { user, loading } = useAuth();
+  const { config } = useConfig();
   const { busy, error, run } = useAction();
   const [phone, setPhone] = useState('');
   const [city, setCity] = useState('');
@@ -88,6 +90,12 @@ export function ApplyForm({ offer, request, consentTemplate, onCancel }: {
       <TextField label="City" autoComplete="address-level2" maxLength={60} value={city} onChange={setCity} error={errors.city} />
       <CheckboxField label={consentTemplate.split('{lender}').join(offer.lenderName)} checked={consent} onChange={setConsent}
         error={errors.consent} />
+      {config?.demoData && (
+        <Alert>
+          <strong>Demo:</strong> this is a demonstration. The lenders and rates here are invented, and your application is
+          not sent to a real lender.
+        </Alert>
+      )}
       {error && <Alert tone="error">{error}</Alert>}
       <div className="row">
         <Button type="submit" variant="primary" busy={busy}>Send application</Button>

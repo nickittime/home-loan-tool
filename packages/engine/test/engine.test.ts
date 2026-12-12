@@ -93,7 +93,7 @@ describe('offer matching', () => {
   });
   it('names unmatched lenders with reasons', () => {
     const m = matchOffers({ ...req, creditBand: 'below-700' }, DEMO_PRODUCTS);
-    expect(m.unmatched.map((u) => u.lenderName)).toContain('Neem Bank (demo)');
+    expect(m.unmatched.map((u) => u.lenderName)).toContain('Neem Bank');
     expect(m.unmatched[0]!.reasons.length).toBeGreaterThan(0);
   });
   it('returns nothing affordable for a tiny income', () => {
